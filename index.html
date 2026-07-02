@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rage Balloon (The Troll Balloon Game) - Ragebait Physics Arcade</title>
+  <meta name="description" content="A physics-based balloon balancing game with devious troll traps. Guide the balloon, face unexpected gravity flips, fake spikes, and runaway exits!">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Ambient background glow elements -->
+  <div class="ambient-glow-1"></div>
+  <div class="ambient-glow-2"></div>
+
+  <!-- Primary Game viewport frame -->
+  <main id="game-container">
+    
+    <!-- HUD Layer -->
+    <header id="hud">
+      <div class="hud-panel">
+        <span>LVL: <strong id="level-val">1. The Training Wheels</strong></span>
+      </div>
+      <div class="hud-panel">
+        <span class="hud-timer">TIME: <strong id="timer-val">0</strong>s</span>
+        <span class="hud-deaths">DEATHS: <strong id="death-val">0</strong></span>
+        <button class="sound-toggle" aria-label="Toggle Sound" style="background: none; border: none; font-size: 14px; cursor: pointer;">🔊</button>
+      </div>
+    </header>
+
+    <!-- HTML5 Canvas Viewport -->
+    <canvas id="game-canvas" width="1000" height="700"></canvas>
+
+    <!-- Troll commentary popup banner -->
+    <section id="troll-banner" aria-live="polite">
+      Welcome to the cave. Be careful!
+    </section>
+
+    <!-- ==========================================
+         OVERLAY 1: Main Menu
+         ========================================== -->
+    <section class="overlay active" id="menu-overlay">
+      <div class="menu-panel">
+        <h1>RAGE BALLOON</h1>
+        <p class="subtitle">A Physics-Based Troll Balloon Adventure</p>
+        
+        <div class="controls-guide">
+          <div class="control-row">
+            <span class="control-desc">Aim Blowdryer</span>
+            <span class="control-key">Mouse Movement</span>
+          </div>
+          <div class="control-row">
+            <span class="control-desc">Blow Balloon</span>
+            <span class="control-key">Left-Click (Hold / Tap)</span>
+          </div>
+          <div class="control-row">
+            <span class="control-desc">Instant Respawn</span>
+            <span class="control-key">Spacebar / R Key</span>
+          </div>
+          <div class="control-row">
+            <span class="control-desc">Pause Menu</span>
+            <span class="control-key">ESC Key</span>
+          </div>
+        </div>
+
+        <button class="btn" id="btn-play">START VENTURE</button>
+        <button class="btn btn-pink" id="btn-level-select">CHOOSE LEVEL</button>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         OVERLAY 2: Level Select
+         ========================================== -->
+    <section class="overlay" id="level-select-overlay">
+      <div class="menu-panel" style="max-width: 600px;">
+        <h2>CHOOSE YOUR STAGE</h2>
+        <p class="subtitle">Warning: Higher stages contain severe levels of trolling</p>
+        
+        <div class="level-grid">
+          <!-- Populated dynamically by game.js -->
+        </div>
+
+        <button class="btn" id="btn-lvl-select-back">BACK TO MENU</button>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         OVERLAY 3: Pause
+         ========================================== -->
+    <section class="overlay" id="pause-overlay">
+      <div class="menu-panel">
+        <h2>VENTURE PAUSED</h2>
+        <p class="subtitle">Take a deep breath. Let the anger fade...</p>
+        
+        <button class="btn" id="btn-resume">RESUME PLAY</button>
+        <button class="btn btn-pink" id="btn-restart-pause">RESTART STAGE</button>
+        <button class="btn" id="btn-menu-pause">MAIN MENU</button>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         OVERLAY 4: Death / Popped
+         ========================================== -->
+    <section class="overlay" id="dead-overlay">
+      <div class="menu-panel">
+        <h2>POPPED!</h2>
+        <p class="subtitle">Don't let it get to you...</p>
+        
+        <button class="btn btn-pink" id="btn-retry-dead">TRY AGAIN (SPACE)</button>
+        <button class="btn" id="btn-menu-dead">MAIN MENU</button>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         OVERLAY 5: Level Complete / Win
+         ========================================== -->
+    <section class="overlay" id="win-overlay">
+      <div class="menu-panel">
+        <h2>STAGE CLEAR!</h2>
+        <p class="subtitle">You bypassed the trolls... for now.</p>
+        
+        <button class="btn" id="btn-next-win">NEXT CHAMBER</button>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         OVERLAY 6: Victory / Game Completed
+         ========================================== -->
+    <section class="overlay" id="victory-overlay">
+      <div class="menu-panel">
+        <h1>CONGRATULATIONS!</h1>
+        <p class="subtitle">You conquered the troll caves!</p>
+        
+        <div class="controls-guide" style="text-align: center; font-size: 16px;">
+          <p style="margin-bottom: 12px;">Total Time: <strong id="final-time" style="color: var(--color-yellow);">0</strong>s</p>
+          <p>Total Deaths: <strong id="final-deaths" style="color: var(--color-red);">0</strong></p>
+        </div>
+
+        <button class="btn btn-pink" id="btn-victory-restart">PLAY AGAIN</button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Load Levels Database -->
+  <script src="levels.js"></script>
+  <!-- Load Main Canvas game loop -->
+  <script src="game.js"></script>
+</body>
+</html>
